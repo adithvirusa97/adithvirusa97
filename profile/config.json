@@ -1,0 +1,21 @@
+{
+  "username": "adithvirusa97",
+  "name": "Adith",
+  "role": "Backend Developer Building Powerful Systems Behind the Scenes",
+  "location": "Kerala,India",
+  "photo": "profile/avatar.jpg",
+  "about": [
+    "Building scalable backend systems with Python, Django, PostgreSQL & Docker",
+    "Learning RAG, system design, and exploring Go",
+    "Shipped REST APIs, backend modules, and a Document & YouTube RAG Assistant",
+    "Started my backend development journey in 2022"
+  ],
+  "stack": ["Python", "Django", "Go", "PostgreSQL", "Redis", "RabbitMQ", "Celery", "Docker", "Git", "Linux", "REST APIs"],
+  "projects": [
+    {"name":"Document & YouTube RAG Assistant","url":"https://github.com/adithvirusa97/RAG-assistant","description":"Django-based RAG application for document processing, YouTube ingestion, and context-aware question answering.","languages":["Python","HTML","CSS","Javascript"],"tags":["Django","FAISS","RAG"]},
+    {"name":"Backend Performance Benchmark","url":"https://github.com/adithvirusa97/django-fastapi-go-benchmark","description":"Benchmarked Django, FastAPI, and Go backend performance using PostgreSQL, k6, and monitoring tools.","languages":["Python","Go","Javascript","HTML","CSS"],"tags":["Go","PostgreSQL","Performance"]},
+    {"name":"Go Chat Application","url":"https://github.com/adithvirusa97/chat_app_golang","description":"A Go-based chat application exploring backend development and real-time communication.","languages":["Go","HTML","CSS","Javascript"],"tags":["Golang","Backend","Chat"]},
+    {"name":"E-commerce Application","url":"https://github.com/adithvirusa97/Ecommerce_Project","description":"An e-commerce web application demonstrating frontend development and web application functionality.","languages":["Python","HTML","CSS","Javascript","Golang"],"tags":["E-commerce","Web Development","Frontend"]}
+  ],
+  "links": [{"label":"Instagram","url":"https://www.instagram.com/__adith______/"},{"label":"GitHub","url":"https://github.com/adithvirusa97"},{"label":"LinkedIn","url":"https://www.linkedin.com/in/adith-r-849a30236/"},{"label":"Email","url":"mailto:adiadith01@gmail.com"}]
+}

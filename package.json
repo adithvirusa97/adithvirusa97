@@ -1,0 +1,1 @@
+{"name":"adith-profile-cards","private":true,"type":"module","scripts":{"fetch":"node profile/fetch.mjs","render":"node profile/render.mjs","preview":"node profile/preview.mjs"}}
