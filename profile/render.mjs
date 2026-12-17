@@ -23,13 +23,13 @@ card('stats',630,260,'GITHUB STATS',`<text x="35" y="100">${live.sample?'Sample 
 card('languages',630,260,'LANGUAGES',`${Object.keys(live.languages??{}).length?Object.entries(live.languages).slice(0,5).map(([name,count],j)=>`<text x="35" y="${95+j*27}" font-size="14">${esc(name)}  ${count}%</text>`).join(''): '<text x="35" y="94" font-size="14">Sample data · Python 46% · Go 24% · JavaScript 18%</text>'}${Array.from({length:100},(_,i)=>`<rect class="sq" style="animation-delay:${(i%10)*.035}s" x="${350+(i%10)*20}" y="${70+Math.floor(i/10)*17}" width="13" height="13" rx="3" fill="${colors[i%7===0?3:i%3===0?2:0]}"/>`).join('')}`);
 card('streak',1280,260,'CONTRIBUTION YEAR',`${live.sample||!fs.existsSync(dataPath)?'<text x="35" y="96" font-size="13" fill="[[MUTED]]">Sample data · calendar preview</text>':''}${Array.from({length:364},(_,i)=>`<rect class="sq" style="animation-delay:${i%53*.01}s" x="35 ${(i%52)*19+35}" y="${86+Math.floor(i/52)*19}" width="13" height="13" rx="3" fill="${colors[(i*7+Math.floor(i/13))%5]}"/>`).join('')}<text x="1040" y="130" font-size="14">Total ${live.contributions??'—'}</text><text x="1040" y="160" font-size="14">Current ${live.currentStreak??'—'} days</text><text x="1040" y="190" font-size="14">Longest ${live.longestStreak??'—'} days</text>`);
 card('projects-heading',1280,100,'SELECTED PROJECTS','');
-cfg.projects.forEach((p,i)=>card(`project-${i+1}`,630,260,p.name,`<a href="${p.url}"><text x="35" y="100" font-size="14">${esc(p.description.slice(0,75))}…</text><text x="35" y="150" font-size="14">${esc(p.tags.join(' · '))}</text></a>`));
+cfg.projects.forEach((p,i)=>card(`project-${i+1}`,630,260,p.name,`<text x="35" y="100" font-size="14">${esc(p.description.slice(0,75))}…</text><text x="35" y="150" font-size="14">${esc(p.tags.join(' · '))}</text>`));
 cfg.links.forEach((l,i)=>card(`link-${i+1}`,300,90,l.label,`<text x="32" y="68">${esc(l.label)} ↗</text>`));
 card('footer',1280,130,'git push origin main','<text x="35" y="95">Everything up-to-date</text>');
 let md=`# ${cfg.name}\n\n`;
-function pic(n,alt,w){return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img src="profile/cards/${n}-light.svg" width="${w}" alt="${alt}"></picture>`}
+function pic(n,alt,w,url){const p=`<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${n}-dark.svg"><img src="profile/cards/${n}-light.svg" width="${w}" alt="${alt}"></picture>`;return url?`<a href="${esc(url)}">${p}</a>`:p}
 md+=pic('header','Adith, backend developer', '100%')+'\n\n'+pic('about','About Adith, shown as a git log','100%')+'\n\n'+pic('stack','Backend technology stack','100%')+'\n\n';
 md+=`<p>${pic('stats','GitHub statistics','49%')} ${pic('languages','Programming languages','49%')}</p>\n\n`+pic('streak','Contribution streak','100%')+'\n\n'+pic('projects-heading','Selected projects','100%')+'\n\n';
-for(let i=1;i<=4;i+=2) md+=`<p>${pic(`project-${i}`,cfg.projects[i-1].name,'49%')} ${pic(`project-${i+1}`,cfg.projects[i].name,'49%')}</p>\n\n`;
-md+='<p>'+cfg.links.map((_,i)=>pic(`link-${i+1}`,cfg.links[i].label,'23%')).join(' ')+'</p>\n\n'+pic('footer','Everything up-to-date','100%');
+for(let i=1;i<=4;i+=2) md+=`<p>${pic(`project-${i}`,cfg.projects[i-1].name,'49%',cfg.projects[i-1].url)} ${pic(`project-${i+1}`,cfg.projects[i].name,'49%',cfg.projects[i].url)}</p>\n\n`;
+md+='<p>'+cfg.links.map((l,i)=>pic(`link-${i+1}`,l.label,'23%',l.url)).join(' ')+'</p>\n\n'+pic('footer','Everything up-to-date','100%');
 fs.writeFileSync('README.md',md);
